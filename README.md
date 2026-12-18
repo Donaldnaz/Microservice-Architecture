@@ -1,45 +1,48 @@
-# Mart App: Enterprise-Grade Microservices Ecosystem
+# Microservice Architecture
 
-**Mart**: A highly-available e-commerce ecosystem built on a microservice architecture. Mart solves the 'Black Friday' and 'Christmas' traffic by decoupling core services like the storefront, fashion section and book catalog into independent, containerized units that scale on demand.
+A small e-commerce microservices project that separates the application into independent services.
 
----
+## Overview
 
-## 🏗️ Architectural Overview
+The project demonstrates a microservices architecture with an Angular frontend, Node.js and Java backend services, Nginx routing, and separate databases.
 
-The project utilizes a **Microservices Architecture** to ensure that business domains remain independent and resilient.
+## Architecture
 
-* **API Gateway (Nginx):** The entry point for all client requests, handling load balancing and reverse proxying.
-* **Mart Service (Node.js):** Manages core application logic, user sessions, and real-time interactions.
-* **Books Service (Java):** A specialized service dedicated to high-volume catalog management.
-* **Frontend (Angular):** A reactive, component-based UI for a smooth customer journey.
+```text
+Client
+  |
+  v
+Nginx API Gateway
+  |
+  +--> Angular Frontend
+  +--> Mart Service (Node.js)
+  +--> Books Service (Java)
+             |
+             +--> MySQL
+             +--> MongoDB
+```
 
----
+- **Angular**: Customer-facing frontend.
+- **Nginx**: API gateway and reverse proxy.
+- **Mart Service**: Handles core application and user logic.
+- **Books Service**: Manages the book catalog.
+- **MySQL**: Stores transactional data such as users and orders.
+- **MongoDB**: Stores flexible product catalog data.
 
-## Database Strategy: Polyglot Persistence
+## Tech Stack
 
-Different types of data require different storage solutions. This project implements a dual-database approach:
+- Angular
+- Node.js
+- Java / Spring
+- Nginx
+- Docker and Docker Compose
+- MySQL
+- MongoDB
 
-| Service              | Database    | Type       | Reasoning 
-| :---                 | :---        | :---       | :--- 
-| **Orders & Users**   | **MySQL**   | Relational | Ensures ACID compliance for transactional integrity. 
-| **Product Catalog**  | **MongoDB** | NoSQL      | Flexible schema to handle diverse product attributes (Books vs. Electronics).
+## Getting Started
 
+Application source code and Docker Compose configuration are not currently included in this repository. Once they are available, the project can be run with Docker Compose.
 
----
-
-## 🚀 Key Features
-
-* **Infrastructure as Code:** Full containerization via **Docker**, enabling 1-command environment setup.
-* **Smart Routing:** Nginx-orchestrated traffic management between frontend and disparate backend services.
-* **Production-Ready Data:** Advanced database seeding script mirroring real-world marketplace complexity.
-
----
-
-## 🛠️ Tech Stack
-
-* **Frontend:** Angular
-* **Backend:** Node.js, Java (Spring)
-* **Infrastructure:** Docker, Docker-Compose, Nginx
-* **Databases:** MongoDB, MySQL
-
----
+```bash
+docker compose up --build
+```
